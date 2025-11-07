@@ -1,0 +1,10 @@
+package programmingact.java;
+
+public class programmingproject {
+
+	public static void main(String[] args)
+	
+	System.out.println("Good Day, THIS IS MY ASSIGNMENT);
+	System.out.println("Write Once, and run anywhere!");
+	System.out.println("New message");
+		

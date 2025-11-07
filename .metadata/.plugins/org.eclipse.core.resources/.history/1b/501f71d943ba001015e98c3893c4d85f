@@ -1,0 +1,103 @@
+package cc13project;
+
+import java.io.*;
+import java.util.*;
+
+public class cc13groupproject {
+
+    public static void main(String[] args) {
+        List<Integer> numbers = new ArrayList<>();
+
+        // Read from input.txt
+        try {
+        	File file = new File("src/input.txt");
+            Scanner scanner = new Scanner(inputFile);
+
+            while (scanner.hasNextInt()) {
+                numbers.add(scanner.nextInt());
+            }
+            scanner.close();
+        } catch (Exception e) {
+            System.out.println("Error: Could not read input.txt");
+            return;
+        }
+
+        // Convert List to array
+        int[] arr = new int[numbers.size()];
+        for (int i = 0; i < numbers.size(); i++) {
+            arr[i] = numbers.get(i);
+        }
+
+        // Display Unsorted array
+        System.out.println("Unsorted array:");
+        printArray(arr);
+
+        // Sort using Heap Sort
+        heapSort(arr);
+
+        // Display Sorted array
+        System.out.println("Array sorted using Heap Sort:");
+        printArray(arr);
+
+        // Write sorted output to output.txt
+        try {
+            FileWriter writer = new FileWriter("output.txt");
+            for (int num : arr) {
+                writer.write(num + " ");
+            }
+            writer.close();
+        } catch (Exception e) {
+            System.out.println("Error writing to output.txt");
+        }
+    }
+
+    // Heap Sort Function
+    public static void heapSort(int[] arr) {
+        int n = arr.length;
+
+        // Build max heap
+        for (int i = n / 2 - 1; i >= 0; i--) {
+            heapify(arr, n, i);
+        }
+
+        // Extract elements from heap
+        for (int i = n - 1; i > 0; i--) {
+            // Swap root with last element
+            int temp = arr[0];
+            arr[0] = arr[i];
+            arr[i] = temp;
+
+            // Heapify the reduced heap
+            heapify(arr, i, 0);
+        }
+    }
+
+    // Heapify Function
+    public static void heapify(int[] arr, int size, int root) {
+        int largest = root;
+        int left = 2 * root + 1;
+        int right = 2 * root + 2;
+
+        if (left < size && arr[left] > arr[largest])
+            largest = left;
+
+        if (right < size && arr[right] > arr[largest])
+            largest = right;
+
+        if (largest != root) {
+            int temp = arr[root];
+            arr[root] = arr[largest];
+            arr[largest] = temp;
+
+            heapify(arr, size, largest);
+        }
+    }
+
+    // Print Array
+    public static void printArray(int[] arr) {
+        for (int num : arr) {
+            System.out.print(num + " ");
+        }
+        System.out.println("\n");
+    }
+}
